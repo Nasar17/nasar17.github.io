@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nasarvali Shaik — Data Analyst &amp; Data Scientist</title>
+  <meta name="description" content="Portfolio of Nasarvali Shaik — Data Analyst and Data Scientist with expertise in Python, SQL, ML, Power BI, and Tableau. MS in Engineering Data Science, University of Houston." />
+  <meta property="og:title" content="Nasarvali Shaik — Data Analyst &amp; Data Scientist" />
+  <meta property="og:description" content="End-to-end ML pipelines, predictive models, and BI solutions across enterprise and research environments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nasar17.github.io" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --bg:       #F7F8FA;
+      --ink:      #16222E;
+      --muted:    #5B6B7A;
+      --accent:   #1F77B4;
+      --accent-2: #FF7F0E;
+      --card:     #FFFFFF;
+      --line:     #E2E8EE;
+      --tag-bg:   #E6F1FB;
+      --tag-ink:  #0C447C;
+      --radius:   8px;
+      --shadow:   0 1px 4px rgba(22,34,46,.08);
+    }
+
+    /* ── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'IBM Plex Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    img, svg { display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    /* ── SKIP LINK ──────────────────────────────────────────── */
+    .skip-link {
+      position: absolute; top: -100%; left: 1rem;
+      background: var(--accent); color: #fff;
+      padding: .5rem 1rem; border-radius: var(--radius);
+      z-index: 9999; font-family: 'IBM Plex Mono', monospace; font-size: .85rem;
+      transition: top .15s;
+    }
+    .skip-link:focus { top: .75rem; }
+
+    /* ── NAV ────────────────────────────────────────────────── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247,248,250,.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: .75rem 2rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem;
+    }
+    .nav-brand {
+      font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 1rem;
+      color: var(--ink); text-decoration: none;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .nav-brand::before {
+      content: ''; display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; background: var(--accent); flex-shrink: 0;
+    }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+    .nav-links a { font-size: .875rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .15s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    #hero {
+      max-width: 1200px; margin: 0 auto;
+      padding: 4rem 2rem 3rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    }
+    .hero-intro h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.2; margin-bottom: .25rem;
+    }
+    .hero-title {
+      font-family: 'IBM Plex Mono', monospace; font-size: 1rem;
+      color: var(--accent); margin-bottom: .5rem; font-weight: 500;
+    }
+    .hero-location { font-size: .875rem; color: var(--muted); margin-bottom: 1.1rem; }
+    .hero-summary {
+      font-size: .9375rem; color: var(--muted); line-height: 1.7;
+      max-width: 480px; margin-bottom: 1.75rem;
+    }
+    .contact-row { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .35rem;
+      padding: .5rem 1.1rem; border-radius: var(--radius);
+      font-size: .875rem; font-weight: 600; text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1560a0; text-decoration: none; }
+    .btn-ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+    .btn-ghost:hover { background: var(--tag-bg); text-decoration: none; }
+
+    /* ── KPI GRID ───────────────────────────────────────────── */
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .kpi-tile {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1.1rem 1.25rem .9rem;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .2rem;
+    }
+    .kpi-label {
+      font-family: 'IBM Plex Mono', monospace; font-size: .68rem; font-weight: 500;
+      color: var(--muted); text-transform: uppercase; letter-spacing: .06em;
+    }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; color: var(--ink); line-height: 1.1; }
+    .kpi-sub { font-size: .73rem; color: var(--muted); line-height: 1.4; }
+    .kpi-sparkline { margin-top: .5rem; height: 32px; }
+    .kpi-sparkline svg { width: 100%; height: 32px; overflow: visible; }
+
+    /* ── SPARKLINE ANIMATION ────────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) {
+      .sp-line {
+        stroke-dasharray: 300;
+        stroke-dashoffset: 300;
+        transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1) .15s;
+      }
+      .sp-line.drawn { stroke-dashoffset: 0; }
+
+      .sp-dot {
+        opacity: 0;
+        transition: opacity .3s ease 1.35s;
+      }
+      .sp-dot.drawn { opacity: 1; }
+
+      .sp-bar {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        transform: scaleY(0);
+      }
+      .sp-bar.drawn { transform: scaleY(1); }
+      .sp-bar:nth-child(1) { transition: transform .5s cubic-bezier(.4,0,.2,1) .15s; }
+      .sp-bar:nth-child(2) { transition: transform .5s cubic-bezier(.4,0,.2,1) .25s; }
+      .sp-bar:nth-child(3) { transition: transform .5s cubic-bezier(.4,0,.2,1) .35s; }
+      .sp-bar:nth-child(4) { transition: transform .5s cubic-bezier(.4,0,.2,1) .45s; }
+      .sp-bar:nth-child(5) { transition: transform .5s cubic-bezier(.4,0,.2,1) .55s; }
+      .sp-bar:nth-child(6) { transition: transform .5s cubic-bezier(.4,0,.2,1) .65s; }
+    }
+
+    /* ── SECTION WRAPPER ────────────────────────────────────── */
+    .section-wrap { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; }
+
+    .cell-label {
+      font-family: 'IBM Plex Mono', monospace; font-size: .78rem; font-weight: 500;
+      color: var(--accent); margin-bottom: .3rem;
+      display: flex; align-items: center; gap: .6rem;
+    }
+    .cell-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+    .section-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem); font-weight: 700;
+      color: var(--ink); margin-bottom: 2rem;
+    }
+
+    /* ── TIMELINE ───────────────────────────────────────────── */
+    .timeline { display: flex; flex-direction: column; }
+    .timeline-item {
+      position: relative; padding-left: 1.75rem; padding-bottom: 2.25rem;
+      border-left: 2px solid var(--line);
+    }
+    .timeline-item:first-child { border-left-color: var(--accent); }
+    .timeline-item:last-child { padding-bottom: 0; border-left-color: var(--line); }
+    .tl-dot {
+      position: absolute; left: -5px; top: 5px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--line); border: 2px solid var(--bg);
+    }
+    .timeline-item:first-child .tl-dot { background: var(--accent); }
+    .tl-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .5rem; margin-bottom: .5rem; }
+    .tl-role { font-size: 1rem; font-weight: 600; color: var(--ink); }
+    .tl-company { font-size: .875rem; font-weight: 500; color: var(--accent); }
+    .tl-date {
+      font-family: 'IBM Plex Mono', monospace; font-size: .72rem;
+      color: var(--muted); margin-left: auto;
+    }
+    .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
+    .tl-bullets li {
+      font-size: .875rem; color: var(--muted);
+      padding-left: 1.1em; position: relative;
+    }
+    .tl-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--accent); }
+
+    /* ── PROJECTS ───────────────────────────────────────────── */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 2.5rem; }
+
+    /* <!-- PROJECT CARD: copy this block to add a new project --> */
+    .project-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 1.35rem;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .7rem;
+      transition: box-shadow .2s, border-color .2s, transform .2s;
+    }
+    .project-card:hover {
+      box-shadow: 0 4px 16px rgba(31,119,180,.12);
+      border-color: var(--accent); transform: translateY(-2px);
+    }
+    .proj-title { font-size: 1rem; font-weight: 600; color: var(--ink); }
+    .proj-year { font-family: 'IBM Plex Mono', monospace; font-size: .7rem; color: var(--muted); margin-top: -.4rem; }
+    .proj-bullets { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
+    .proj-bullets li {
+      font-size: .8375rem; color: var(--muted);
+      padding-left: 1.1em; position: relative;
+    }
+    .proj-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: .65rem; top: .2em; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .tag {
+      font-family: 'IBM Plex Mono', monospace; font-size: .68rem; font-weight: 500;
+      background: var(--tag-bg); color: var(--tag-ink);
+      padding: .2rem .55rem; border-radius: 4px;
+    }
+    .proj-links { display: flex; gap: .75rem; margin-top: auto; flex-wrap: wrap; }
+    .proj-links a {
+      font-size: .8rem; font-weight: 500; color: var(--accent);
+      text-decoration: none; display: flex; align-items: center; gap: .25rem;
+    }
+    .proj-links a:hover { text-decoration: underline; }
+
+    /* ── GITHUB REPOS ───────────────────────────────────────── */
+    .gh-heading {
+      font-family: 'IBM Plex Mono', monospace; font-size: .82rem; font-weight: 500;
+      color: var(--muted); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .gh-heading::before { content: '⬡'; color: var(--accent); }
+    #gh-repos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .75rem; }
+    .gh-repo-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: .9rem 1rem;
+      box-shadow: var(--shadow); display: block; text-decoration: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .gh-repo-card:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(31,119,180,.1); text-decoration: none; }
+    .gh-repo-name {
+      font-family: 'IBM Plex Mono', monospace; font-size: .78rem; font-weight: 500;
+      color: var(--accent); margin-bottom: .3rem; word-break: break-word;
+    }
+    .gh-repo-desc { font-size: .77rem; color: var(--muted); line-height: 1.4; margin-bottom: .4rem; }
+    .gh-repo-lang { font-family: 'IBM Plex Mono', monospace; font-size: .67rem; color: var(--muted); }
+
+    /* ── SKILLS ─────────────────────────────────────────────── */
+    .skills-grid { display: flex; flex-direction: column; gap: 1.4rem; }
+    .skill-group-title {
+      font-family: 'IBM Plex Mono', monospace; font-size: .75rem; font-weight: 500;
+      color: var(--accent); margin-bottom: .55rem;
+      text-transform: uppercase; letter-spacing: .05em;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+    /* ── EDUCATION & CERTS ──────────────────────────────────── */
+    .edu-certs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .edu-item { padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); margin-bottom: .75rem; }
+    .edu-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .edu-degree { font-size: .9375rem; font-weight: 600; color: var(--ink); margin-bottom: .15rem; }
+    .edu-institution { font-size: .875rem; color: var(--accent); margin-bottom: .15rem; }
+    .edu-date { font-family: 'IBM Plex Mono', monospace; font-size: .72rem; color: var(--muted); }
+    .cert-list { display: flex; flex-direction: column; gap: .5rem; }
+    .cert-item { font-size: .845rem; color: var(--muted); padding-left: 1.25em; position: relative; }
+    .cert-item::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-size: .8rem; }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--card); border-top: 1px solid var(--line);
+      padding: 2rem; margin-top: 1rem;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 1rem;
+    }
+    .footer-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .footer-links a { font-size: .875rem; color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-out { font-family: 'IBM Plex Mono', monospace; font-size: .77rem; color: var(--muted); }
+    .footer-out .accent { color: var(--accent); }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.5rem 2rem; }
+      .hero-summary { max-width: 100%; }
+      .edu-certs-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .section-wrap { padding: 2rem 1.25rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .site-nav { padding: .75rem 1.25rem; }
+      .nav-links { gap: 1rem; }
+      .tl-date { margin-left: 0; width: 100%; }
+    }
+    @media (max-width: 360px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+      <a href="#hero" class="nav-brand" aria-label="Nasarvali Shaik — home">nasarvali.shaik</a>
+      <ul class="nav-links" role="list">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="mailto:nasar.sk17@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ─── HERO ──────────────────────────────────────────────── -->
+    <section id="hero" aria-labelledby="hero-name">
+      <div class="hero-intro">
+        <h1 id="hero-name">Nasarvali Shaik</h1>
+        <p class="hero-title">Data Analyst · Data Scientist</p>
+        <p class="hero-location">Houston, TX — Open to Relocation</p>
+        <p class="hero-summary">
+          Data Analyst and Data Scientist with applied experience building end-to-end analytical
+          pipelines, predictive models, and BI solutions across enterprise and research environments.
+          Proficient in Python, SQL, Power BI, and Tableau.
+          MS in Engineering Data Science, University of Houston.
+        </p>
+        <div class="contact-row">
+          <a href="mailto:nasar.sk17@gmail.com" class="btn btn-primary">Email Me</a>
+          <a href="https://linkedin.com/in/nasarvali-shaik" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/Nasar17" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="kpi-grid" role="list" aria-label="Key performance metrics">
+
+        <!-- KPI 1: forecasting R² — rising line -->
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-label">forecasting R²</p>
+          <p class="kpi-value">0.89</p>
+          <p class="kpi-sub">crude oil price models<br>↑ from 0.72</p>
+          <div class="kpi-sparkline">
+            <svg viewBox="0 0 80 32" fill="none" aria-hidden="true" focusable="false">
+              <path class="sp-line" d="M0 28 L14 23 L28 19 L42 14 L56 9 L80 2"
+                stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="sp-dot" cx="80" cy="2" r="3.5" fill="var(--accent-2)"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- KPI 2: churn model — rising bar -->
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-label">churn model</p>
+          <p class="kpi-value">89%</p>
+          <p class="kpi-sub">accuracy · 100K+ records<br>0.86 F1 score</p>
+          <div class="kpi-sparkline">
+            <svg viewBox="0 0 80 32" fill="none" aria-hidden="true" focusable="false">
+              <rect class="sp-bar" x="2"  y="26" width="9" height="6"  fill="var(--accent)" opacity=".4"/>
+              <rect class="sp-bar" x="14" y="21" width="9" height="11" fill="var(--accent)" opacity=".55"/>
+              <rect class="sp-bar" x="26" y="17" width="9" height="15" fill="var(--accent)" opacity=".65"/>
+              <rect class="sp-bar" x="38" y="13" width="9" height="19" fill="var(--accent)" opacity=".75"/>
+              <rect class="sp-bar" x="50" y="9"  width="9" height="23" fill="var(--accent)" opacity=".88"/>
+              <rect class="sp-bar" x="62" y="4"  width="9" height="28" fill="var(--accent)"/>
+              <circle class="sp-dot" cx="66" cy="2" r="3.5" fill="var(--accent-2)"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- KPI 3: NLP pipeline — area -->
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-label">NLP pipeline</p>
+          <p class="kpi-value">1.2M+</p>
+          <p class="kpi-sub">reviews processed<br>RoBERTa / DeBERTa</p>
+          <div class="kpi-sparkline">
+            <svg viewBox="0 0 80 32" fill="none" aria-hidden="true" focusable="false">
+              <path d="M0 30 L12 25 L24 26 L36 19 L48 21 L62 10 L80 4 L80 32 L0 32 Z"
+                fill="var(--accent)" opacity=".12"/>
+              <path class="sp-line" d="M0 30 L12 25 L24 26 L36 19 L48 21 L62 10 L80 4"
+                stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="sp-dot" cx="80" cy="4" r="3.5" fill="var(--accent-2)"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- KPI 4: reporting automated — falling line (effort going down) -->
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-label">reporting automated</p>
+          <p class="kpi-value">35–40%</p>
+          <p class="kpi-sub">manual effort eliminated<br>↓ via pipeline automation</p>
+          <div class="kpi-sparkline">
+            <svg viewBox="0 0 80 32" fill="none" aria-hidden="true" focusable="false">
+              <path class="sp-line" d="M0 3 L14 8 L28 12 L42 17 L56 21 L80 28"
+                stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle class="sp-dot" cx="80" cy="28" r="3.5" fill="var(--accent-2)"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── EXPERIENCE ────────────────────────────────────────── -->
+    <section id="experience" aria-labelledby="exp-heading">
+      <div class="section-wrap">
+        <p class="cell-label" aria-hidden="true">In [1]: experience</p>
+        <h2 id="exp-heading" class="section-title">experience</h2>
+
+        <div class="timeline" role="list">
+
+          <div class="timeline-item" role="listitem">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-header">
+              <span class="tl-role">Data Scientist Intern</span>
+              <span class="tl-company">· Glad Power LLC</span>
+              <span class="tl-date">Jul 2025 – Jan 2026</span>
+            </div>
+            <ul class="tl-bullets">
+              <li>Anomaly detection and trend analysis across 30,000+ records and 10 safety categories with stakeholder dashboards</li>
+              <li>Automated reporting pipelines (Python ReportLab + n8n) reducing manual effort by 35%</li>
+              <li>Managed MySQL/PostgreSQL with query optimization; authored SOPs and data governance documentation</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item" role="listitem">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-header">
+              <span class="tl-role">Data Scientist</span>
+              <span class="tl-company">· NSF Energy Dept., University of Houston</span>
+              <span class="tl-date">May 2025 – Jul 2025</span>
+            </div>
+            <ul class="tl-bullets">
+              <li>End-to-end forecasting pipelines combining NLP sentiment with GRU/BiLSTM models; raised R² from 0.72 to 0.89</li>
+              <li>NLP pipeline (BeautifulSoup, Feedparser, VADER, FinBERT) on 2,000+ financial news articles; +15% forecasting robustness</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item" role="listitem">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-header">
+              <span class="tl-role">Data Analyst</span>
+              <span class="tl-company">· Movidu Technology Private Limited</span>
+              <span class="tl-date">Aug 2023 – Jul 2024</span>
+            </div>
+            <ul class="tl-bullets">
+              <li>Predictive sales forecasting with Random Forest/Gradient Boosting; presented findings to 4+ departments</li>
+              <li>A/B testing + NLP sentiment on 5,000+ customer reviews; automated BI workflows cutting manual effort 40%; 10+ dashboards</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item" role="listitem">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-header">
+              <span class="tl-role">Data Analyst Intern</span>
+              <span class="tl-company">· 360 Digi TMG</span>
+              <span class="tl-date">Jan 2023 – Jun 2023</span>
+            </div>
+            <ul class="tl-bullets">
+              <li>Time-series forecasting for hospital inventory; MAPE 18.6% → 16.0%, RMSE −12%</li>
+              <li>Automated Excel dashboards saving 6 hrs/week; stockout incidents reduced by 9%</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PROJECTS ──────────────────────────────────────────── -->
+    <section id="projects" aria-labelledby="proj-heading">
+      <div class="section-wrap">
+        <p class="cell-label" aria-hidden="true">In [2]: projects</p>
+        <h2 id="proj-heading" class="section-title">projects</h2>
+
+        <div class="projects-grid">
+
+          <!-- PROJECT CARD: copy this block to add a new project -->
+          <article class="project-card">
+            <h3 class="proj-title">AI-augmented Customer Churn Prediction</h3>
+            <p class="proj-year">2024–2025</p>
+            <ul class="proj-bullets">
+              <li>Trained on 100,000+ records; 89% accuracy and 0.86 F1 score with XGBoost</li>
+              <li>SHAP feature importance for explainability; Power BI dashboards with 8+ KPIs</li>
+            </ul>
+            <div class="proj-tags">
+              <span class="tag">Python</span>
+              <span class="tag">XGBoost</span>
+              <span class="tag">SHAP</span>
+              <span class="tag">Power BI</span>
+            </div>
+            <div class="proj-links">
+              <!-- PROJECT LINK: swap with repo-specific URL when available -->
+              <a href="https://github.com/Nasar17" target="_blank" rel="noopener noreferrer"
+                 aria-label="View AI-augmented Customer Churn Prediction on GitHub">↗ View on GitHub</a>
+            </div>
+          </article>
+          <!-- END PROJECT CARD -->
+
+          <!-- PROJECT CARD: copy this block to add a new project -->
+          <article class="project-card">
+            <h3 class="proj-title">Real-time Financial Analytics Dashboard</h3>
+            <p class="proj-year">2024</p>
+            <ul class="proj-bullets">
+              <li>Daily stock data pipeline into PostgreSQL; forecasting + volatility indicators</li>
+              <li>Grafana dashboards with 6+ panels for real-time portfolio monitoring</li>
+            </ul>
+            <div class="proj-tags">
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Grafana</span>
+              <span class="tag">Time-series</span>
+            </div>
+            <div class="proj-links">
+              <!-- PROJECT LINK: swap with repo-specific URL when available -->
+              <a href="https://github.com/Nasar17" target="_blank" rel="noopener noreferrer"
+                 aria-label="View Real-time Financial Analytics Dashboard on GitHub">↗ View on GitHub</a>
+            </div>
+          </article>
+          <!-- END PROJECT CARD -->
+
+          <!-- PROJECT CARD: copy this block to add a new project -->
+          <article class="project-card">
+            <h3 class="proj-title">NLP E-commerce Sentiment Intelligence</h3>
+            <p class="proj-year">2023–2024</p>
+            <ul class="proj-bullets">
+              <li>1.2M+ Amazon reviews processed with RoBERTa/DeBERTa and LoRA fine-tuning</li>
+              <li>87% accuracy and 0.85 F1 on multi-class sentiment classification</li>
+            </ul>
+            <div class="proj-tags">
+              <span class="tag">Transformers</span>
+              <span class="tag">LoRA</span>
+              <span class="tag">NLP</span>
+            </div>
+            <div class="proj-links">
+              <!-- PROJECT LINK: swap with repo-specific URL when available -->
+              <a href="https://github.com/Nasar17" target="_blank" rel="noopener noreferrer"
+                 aria-label="View NLP E-commerce Sentiment Intelligence on GitHub">↗ View on GitHub</a>
+            </div>
+          </article>
+          <!-- END PROJECT CARD -->
+
+          <!-- PROJECT CARD: copy this block to add a new project -->
+          <article class="project-card">
+            <h3 class="proj-title">Cyberbullying Detection via Deep Learning</h3>
+            <p class="proj-year">2023</p>
+            <ul class="proj-bullets">
+              <li>180,000+ social media comments classified with TF-IDF, embeddings, LSTM/GRU</li>
+              <li>95.47% accuracy across 6 cyberbullying categories</li>
+            </ul>
+            <div class="proj-tags">
+              <span class="tag">LSTM</span>
+              <span class="tag">GRU</span>
+              <span class="tag">TensorFlow</span>
+            </div>
+            <div class="proj-links">
+              <!-- PROJECT LINK: swap with repo-specific URL when available -->
+              <a href="https://github.com/Nasar17" target="_blank" rel="noopener noreferrer"
+                 aria-label="View Cyberbullying Detection via Deep Learning on GitHub">↗ View on GitHub</a>
+            </div>
+          </article>
+          <!-- END PROJECT CARD -->
+
+        </div>
+
+        <!-- Auto-updating GitHub repos row — fails silently if API unavailable -->
+        <p class="gh-heading" aria-live="polite">More on GitHub</p>
+        <div id="gh-repos-grid" aria-label="Latest GitHub repositories" aria-live="polite"></div>
+
+      </div>
+    </section>
+
+    <!-- ─── SKILLS ────────────────────────────────────────────── -->
+    <section id="skills" aria-labelledby="skills-heading">
+      <div class="section-wrap">
+        <p class="cell-label" aria-hidden="true">In [3]: skills</p>
+        <h2 id="skills-heading" class="section-title">skills</h2>
+
+        <div class="skills-grid">
+          <div>
+            <p class="skill-group-title">Programming &amp; Analytics</p>
+            <div class="skill-tags">
+              <span class="tag">Python</span><span class="tag">Pandas</span>
+              <span class="tag">NumPy</span><span class="tag">Scikit-Learn</span>
+              <span class="tag">SQL</span><span class="tag">R</span><span class="tag">SAS</span>
+              <span class="tag">Statistical Analysis</span>
+              <span class="tag">Hypothesis Testing</span><span class="tag">EDA</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-group-title">ML &amp; AI</p>
+            <div class="skill-tags">
+              <span class="tag">XGBoost</span><span class="tag">Random Forest</span>
+              <span class="tag">PyTorch</span><span class="tag">TensorFlow</span>
+              <span class="tag">Prophet</span><span class="tag">GRU</span><span class="tag">BiLSTM</span>
+              <span class="tag">NLP</span><span class="tag">Transformers</span>
+              <span class="tag">MLflow</span><span class="tag">MLOps</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-group-title">Visualization &amp; BI</p>
+            <div class="skill-tags">
+              <span class="tag">Power BI</span><span class="tag">Tableau</span>
+              <span class="tag">Grafana</span><span class="tag">Streamlit</span>
+              <span class="tag">Matplotlib</span><span class="tag">Plotly</span>
+              <span class="tag">Excel Dashboards</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-group-title">Data Engineering</p>
+            <div class="skill-tags">
+              <span class="tag">ETL/ELT</span><span class="tag">Apache Spark</span>
+              <span class="tag">n8n Automation</span><span class="tag">dbt</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-group-title">Cloud &amp; Databases</p>
+            <div class="skill-tags">
+              <span class="tag">AWS S3</span><span class="tag">AWS EC2</span>
+              <span class="tag">BigQuery</span><span class="tag">Azure SQL</span>
+              <span class="tag">Azure Data Factory</span><span class="tag">MySQL</span>
+              <span class="tag">PostgreSQL</span><span class="tag">Snowflake</span>
+              <span class="tag">DynamoDB</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-group-title">Tools</p>
+            <div class="skill-tags">
+              <span class="tag">GitHub</span><span class="tag">Jupyter</span>
+              <span class="tag">Excel</span><span class="tag">PivotTables</span>
+              <span class="tag">Power Query</span><span class="tag">Jira</span>
+              <span class="tag">ServiceNow</span><span class="tag">Agile/Scrum</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── EDUCATION & CERTS ──────────────────────────────────── -->
+    <section id="education" aria-labelledby="edu-heading">
+      <div class="section-wrap">
+        <p class="cell-label" aria-hidden="true">In [4]: education</p>
+        <h2 id="edu-heading" class="section-title">education &amp; certifications</h2>
+
+        <div class="edu-certs-grid">
+          <div>
+            <div class="edu-item">
+              <p class="edu-degree">MS, Engineering Data Science</p>
+              <p class="edu-institution">University of Houston · Houston, TX</p>
+              <p class="edu-date">Aug 2024 – May 2026</p>
+            </div>
+            <div class="edu-item">
+              <p class="edu-degree">B.Tech, Artificial Intelligence &amp; Data Science</p>
+              <p class="edu-institution">Vasireddy Venkatadri Institute of Technology · Guntur, India</p>
+              <p class="edu-date">Aug 2020 – May 2024</p>
+            </div>
+          </div>
+          <div>
+            <p class="skill-group-title" style="margin-bottom:.75rem;">Certifications</p>
+            <div class="cert-list">
+              <p class="cert-item">Microsoft Power BI Data Analyst Associate</p>
+              <p class="cert-item">Microsoft Azure Developer Associate</p>
+              <p class="cert-item">Google Cloud Data Analytics</p>
+              <p class="cert-item">AWS Data Analytics</p>
+              <p class="cert-item">AWS Cloud Foundations</p>
+              <p class="cert-item">The Data Scientist's Toolbox (Coursera)</p>
+              <p class="cert-item">Infosys Oracle SQL</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="mailto:nasar.sk17@gmail.com">nasar.sk17@gmail.com</a>
+        <a href="tel:+13463485297">(346) 348-5297</a>
+        <a href="https://linkedin.com/in/nasarvali-shaik" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/Nasar17" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="footer-out"><span class="accent">Out[*]:</span> built with html + css</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ── SPARKLINE DRAW-IN ─────────────────────────────────────── */
+    (function () {
+      if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+      function draw() {
+        document.querySelectorAll('.sp-line, .sp-bar, .sp-dot').forEach(function (el) {
+          el.classList.add('drawn');
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          requestAnimationFrame(function () { requestAnimationFrame(draw); });
+        });
+      } else {
+        requestAnimationFrame(function () { requestAnimationFrame(draw); });
+      }
+    }());
+
+    /* ── GITHUB REPOS — fails silently ────────────────────────── */
+    (function () {
+      var grid = document.getElementById('gh-repos-grid');
+      if (!grid) return;
+
+      fetch('https://api.github.com/users/Nasar17/repos?sort=updated&per_page=100', {
+        headers: { Accept: 'application/vnd.github.mercy-preview+json' }
+      })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (repos) {
+          var portfolio = repos.filter(function (r) {
+            return r.topics && r.topics.indexOf('portfolio') !== -1;
+          });
+          var display = (portfolio.length > 0 ? portfolio : repos.filter(function (r) { return !r.fork; }))
+            .slice(0, 6);
+          if (!display.length) return;
+
+          grid.innerHTML = display.map(function (r) {
+            return '<a href="' + esc(r.html_url) + '" target="_blank" rel="noopener noreferrer" class="gh-repo-card">'
+              + '<p class="gh-repo-name">' + esc(r.name) + '</p>'
+              + '<p class="gh-repo-desc">' + esc((r.description || 'No description').slice(0, 90)) + '</p>'
+              + (r.language ? '<p class="gh-repo-lang">' + esc(r.language) + '</p>' : '')
+              + '</a>';
+          }).join('');
+        })
+        .catch(function () { /* fail silently */ });
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+          .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+    }());
+  </script>
+</body>
+</html>

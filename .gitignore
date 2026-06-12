@@ -1,0 +1,16 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Misc drafts / local notes
+*.docx
+*.pdf
+claude_code_prompt_portfolio.md
+portfolio.html
