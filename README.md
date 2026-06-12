@@ -4,14 +4,14 @@
 
 ## About me
 
-I'm Nasarvali Shaik, a Data Analyst & Data Scientist based in Houston, TX —
+I'm Nasarvali Shaik, a Data Analyst & Data Scientist based in Houston, TX.
 MS in Engineering Data Science at the University of Houston. I build
 analytical pipelines, predictive models, and BI dashboards with Python,
 SQL, and Power BI.
 
 ## About this project
 
-My portfolio website, designed around a "career as a dataset" concept —
+My portfolio website, designed around a "career as a dataset" concept where
 my key metrics rendered as a KPI dashboard with Jupyter-notebook-style
 sections. Built as a single static page with vanilla HTML, CSS, and JS
 (no frameworks, no build step) and hosted free on GitHub Pages. Featured
