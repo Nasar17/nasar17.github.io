@@ -1,79 +1,27 @@
-# nasar17.github.io — Nasarvali Shaik Portfolio
+# nasar17.github.io
 
-Personal portfolio website for Nasarvali Shaik — Data Analyst & Data Scientist.
-Single static `index.html`, no frameworks, no build step. Live at **https://nasar17.github.io**.
+🌐 **Live site:** [nasar17.github.io](https://nasar17.github.io)
 
----
+## About me
 
-## Deploy to GitHub Pages
+I'm Nasarvali Shaik, a Data Analyst & Data Scientist based in Houston, TX —
+MS in Engineering Data Science at the University of Houston. I build
+analytical pipelines, predictive models, and BI dashboards with Python,
+SQL, and Power BI.
 
-1. Create a **public** repo on GitHub named exactly **`nasar17.github.io`**
-2. In this folder, run:
+## About this project
 
-   ```bash
-   git init
-   git add index.html README.md .gitignore
-   git commit -m "Launch portfolio v1"
-   git branch -M main
-   git remote add origin https://github.com/Nasar17/nasar17.github.io.git
-   git push -u origin main
-   ```
+My portfolio website, designed around a "career as a dataset" concept —
+my key metrics rendered as a KPI dashboard with Jupyter-notebook-style
+sections. Built as a single static page with vanilla HTML, CSS, and JS
+(no frameworks, no build step) and hosted free on GitHub Pages. Featured
+projects are hand-curated, while a small script pulls newer repos
+automatically via the GitHub API.
 
-3. Go to **Settings → Pages → Source → Deploy from branch → `main` → Save**
-4. Wait ~1 minute, then visit **https://nasar17.github.io**
+## Why
 
----
+A resume is static; this isn't. It puts my work, metrics, and projects
+one link away from any recruiter or collaborator — fast to load, easy to
+update with a single commit, and $0 to run.
 
-## How to preview locally
-
-```bash
-python -m http.server 8000
-```
-Open `http://localhost:8000` in your browser.
-
----
-
-## Add a new featured project
-
-Each project card in `index.html` is wrapped with a comment:
-
-```html
-<!-- PROJECT CARD: copy this block to add a new project -->
-<article class="project-card">
-  ...
-</article>
-<!-- END PROJECT CARD -->
-```
-
-Copy one of these blocks, paste it inside `.projects-grid`, and update:
-- `<h3 class="proj-title">` — project name
-- `<p class="proj-year">` — year range
-- `<li>` bullets — key outcomes with metrics
-- `<span class="tag">` chips — tech stack
-- `<!-- PROJECT LINK -->` anchor `href` — your repo URL
-
----
-
-## How the "More on GitHub" row works
-
-Below the featured cards, a small JS snippet calls the GitHub API:
-
-```
-https://api.github.com/users/Nasar17/repos?sort=updated&per_page=100
-```
-
-It prefers repos whose **Topics** include **`portfolio`**. To feature a repo:
-
-1. Open the repo on GitHub
-2. Click the gear icon next to **About**
-3. Under **Topics**, add `portfolio`
-4. Save — it appears on the portfolio within seconds (API rate-limit permitting)
-
-If the API call fails or rate-limits, the row stays empty and the four featured cards are unaffected.
-
----
-
-## After deploying
-
-- Add `https://nasar17.github.io` to your **LinkedIn profile URL** field
-- Add it to the header of your resume
+📫 Reach me: [nasar.sk17@gmail.com](mailto:nasar.sk17@gmail.com) · [LinkedIn](https://linkedin.com/in/nasarvali-shaik)
